@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PARROT: PARROT: a user guide</title>
+<meta name="description" content="PARROT: a user guide for PARROT, a firmware for the M-VAVE FM-1.">
+<style>
+/* paper and ink: warm white paper, ink-blue type, vermilion for what is played, mustard for asides; a shade of the
+   paper for code and callouts (CTL-1's; a firmware may restyle its site) */
+:root {
+  --paper: #fbf8f1; --sheet: #efe9dc; --rule: #ddd4c2; --ink: #1e2b5a; --muted: #5d6585;
+  --hot: #e5482e; --hot-t: #f8d3c9; --cool: #d9a21b; --cool-t: #f5e4b8;
+  --hot-ink: #c23a22;                                 /* the vermilion as text: 4.5:1 on the paper */
+  color-scheme: light;
+}
+body {
+  background: var(--paper); color: var(--ink); margin: 0;
+  font: 400 17px/1.6 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  padding-inline: 16px; padding-block: 32px 64px;
+}
+main { max-width: 46rem; margin: 0 auto; }
+.page > .site { max-width: 46rem; margin-inline: auto; }
+main:focus { outline: none; }
+h1, h2, h3 { font-family: inherit; text-wrap: balance; line-height: 1.2; }
+h1 { font-size: 2.2rem; font-weight: 700; margin: 0 0 .4rem; letter-spacing: .02em; }
+h2 { font-size: 1.3rem; font-weight: 700; margin: 3rem 0 .8rem; padding-top: .8rem; border-top: 2px solid var(--ink); }
+h2 .num { color: var(--hot); margin-right: .5em; font-variant-numeric: tabular-nums; }
+h3 { font-size: 1.1rem; font-weight: 700; margin: 2rem 0 .5rem; }
+p, li { max-width: 65ch; }
+p { margin: 0 0 1rem; }
+ul, ol { padding-left: 1.3rem; margin: 0 0 1rem; }
+li { margin: .2rem 0; }
+li::marker { color: var(--hot); }
+strong { font-weight: 700; }
+a { color: var(--ink); text-decoration-color: var(--hot); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { background: var(--hot-t); }
+:focus-visible { outline: 3px solid var(--hot-ink); outline-offset: 2px; }
+.skip { position: absolute; left: 16px; top: -100px; background: var(--ink); color: var(--paper); padding: 8px 14px; border-radius: 0 0 6px 6px; z-index: 1; }
+.skip:focus { top: 0; }
+code, pre { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .86em; }
+code { background: var(--sheet); padding: .08em .35em; border-radius: 3px; }
+pre { background: var(--sheet); border-radius: 6px; padding: 14px 16px; overflow-x: auto; line-height: 1.45; margin: 0 0 1.2rem; }
+pre code { background: none; padding: 0; font-size: inherit; }
+hr { display: none; }
+.table { overflow-x: auto; margin: 0 0 1.3rem; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; vertical-align: top; padding: .45rem .7rem .45rem 0; border-bottom: 1px solid var(--rule); }
+th { font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: .78rem; color: var(--muted); border-bottom: 2px solid var(--ink); }
+td:first-child { white-space: nowrap; }
+.lede { margin-bottom: 1.6rem; }
+.status { background: var(--sheet); border-radius: 6px; padding: 12px 16px; }
+.status p { margin: 0; }
+.site { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1.2rem; margin: 0 0 1.6rem; padding-bottom: .5rem; border-bottom: 2px solid var(--ink); }
+.site .home { font-size: 1.1rem; font-weight: 700; letter-spacing: .04em; color: var(--ink); text-decoration: none; }
+.site .home:hover { color: var(--hot-ink); background: none; }
+.site nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: .2rem 1rem; font-size: .92rem; }
+.site nav a { color: var(--ink); text-underline-offset: 3px; }
+.site nav a[aria-current] { text-decoration: none; color: var(--hot-ink); }
+a.home { color: inherit; text-decoration: none; }
+a.home:hover { background: none; color: var(--hot-ink); }
+main > a.home { display: inline-block; font-size: .9rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 .4rem; }
+.callout { border-left: 4px solid var(--cool); background: var(--cool-t); padding: 10px 16px; margin: 0 0 1.2rem; max-width: 65ch; border-radius: 0 6px 6px 0; }
+.callout p { margin: 0; }
+details { background: var(--sheet); border-radius: 6px; padding: 0 16px; margin: 0 0 1.2rem; }
+details > summary { cursor: pointer; padding: 10px 0; }
+details[open] > summary { margin-bottom: .4rem; }
+details > :last-child { margin-bottom: 1rem; }
+.swatch { display: inline-block; width: .7em; height: .7em; margin-right: .4em; vertical-align: .02em; }
+nav.contents ol { columns: 2 14rem; column-gap: 2rem; padding-left: 1.3rem; }
+.figs { display: flex; flex-wrap: wrap; gap: 20px; margin: .4rem 0 1.6rem; }
+figure { margin: 0; flex: 0 1 auto; }
+figure img { display: block; max-width: 100%; height: auto; }
+figure.shot img { width: 300px; image-rendering: pixelated; border-radius: 4px; box-shadow: 0 0 0 1px var(--rule); }
+figure.wide { flex-basis: 100%; }
+figure.wide img { width: 100%; }
+figcaption { color: var(--muted); font-size: .88rem; margin-top: .4rem; max-width: 300px; }
+figure.wide figcaption { max-width: none; }
+nav.contents li { break-inside: avoid; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="page">
+<main id="content" tabindex="-1">
+<a class="home" href="../">PARROT</a>
+<h1>PARROT: a user guide</h1>
+<p>PARROT is a parrot that lives in your FM-1. It listens, remembers what it heard, and says it back when you press a key: higher, lower, backwards, in pieces, and as rudely as you allow.</p>
+<div class="figs"><figure class="shot"><img src="img/singing.png" alt="The parrot with its beak open and two notes drifting up, a phrase drawn underneath with a red line through it" loading="lazy"><figcaption>The parrot with its beak open and two notes drifting up, a phrase drawn underneath with a red line through it</figcaption></figure></div>
+<p><em>The parrot repeating a phrase. The red line shows where in the phrase it is.</em></p>
+<nav class="contents" aria-label="Contents"><h2 id="contents">Contents</h2>
+<ol><li><a href="#s1">Connect it</a></li><li><a href="#s2">What each control does</a></li><li><a href="#s3">Teach it its first phrase</a></li><li><a href="#s4">The screen at rest</a></li><li><a href="#s5">Listening</a></li><li><a href="#s6">Repeating: the keys</a></li><li><a href="#s7">Head, tail and swing</a></li><li><a href="#s8">Upside down, and its breath</a></li><li><a href="#s9">Seeds: pecking a phrase apart</a></li><li><a href="#s10">Cheek: wrong on purpose</a></li><li><a href="#s11">The cage cover</a></li><li><a href="#s12">The mirror: it learns from itself</a></li><li><a href="#s13">The routine</a></li><li><a href="#s14">Forgetting</a></li><li><a href="#s15">The ages</a></li><li><a href="#s16">A visitor: the dog</a></li><li><a href="#s17">Crackers: what it remembers</a></li><li><a href="#s18">MIDI in</a></li><li><a href="#s19">For people who want the sampler words</a></li><li><a href="#s20">What to know</a></li></ol>
+</nav>
+<hr>
+<h2 id="s1"><span class="num">1</span>Connect it</h2>
+<p>The FM-1 has <strong>no microphone</strong> and no socket for sound to come in. You cannot whistle at this parrot. It hears two things only:</p>
+<ul><li><strong>The window.</strong> Plug the FM-1 into a computer with a USB cable. In the computer's sound settings, choose <strong>FM-3000 Parrot</strong> as the sound <strong>output</strong>. Now anything the computer plays goes to the FM-1: a song, a video, your own voice from a recording. You hear it from the FM-1's speaker or headphones, and so does the parrot.</li><li><strong>The mirror.</strong> The parrot's own voice. It will happily learn from itself. Chapter 12 is about that.</li></ul>
+<p>Without a computer the parrot still works: it has a squawk of its own, a mirror, and a dog that visits.</p>
+<h2 id="s2"><span class="num">2</span>What each control does</h2>
+<p>The names are the ones printed on the FM-1. The middle column is the word the screen uses.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table: What each control does (On the FM-1, The parrot calls it, What it does)"><table><thead><tr><th>On the FM-1</th><th>The parrot calls it</th><th>What it does</th></tr></thead><tbody><tr><td>The 27 keys</td><td></td><td>Make the parrot speak</td></tr><tr><td>MASTER</td><td></td><td>How loud the speaker and headphones are</td></tr><tr><td>REC</td><td>teach</td><td>Start listening. Press again to stop</td></tr><tr><td>SAVE</td><td>CRACKER</td><td>Make it remember everything after power-off</td></tr><tr><td>HOME, held a second</td><td>FORGOTTEN</td><td>Empty the perch you are on</td></tr><tr><td>GLO</td><td>CAGE COVER</td><td>Silence the parrot</td></tr><tr><td>FX</td><td>EAR</td><td>Listen at the WINDOW or in the MIRROR</td></tr><tr><td>SEL</td><td>KEYS</td><td>SING the whole phrase, or PECK its seeds</td></tr><tr><td>ENV</td><td>SEEDS</td><td>How the phrase is split: 4, 8, 16, or BY EAR</td></tr><tr><td>LFO</td><td>HANGING</td><td>UPRIGHT, or UPSIDE DOWN (backwards)</td></tr><tr><td>EDIT</td><td>SWING</td><td>Go round and round, on or off</td></tr><tr><td>ARP</td><td>BREATH</td><td>HELD (stops when you let go) or WHOLE</td></tr><tr><td>SEQ</td><td>ROUTINE</td><td>Learn a routine. Held a second: forget it</td></tr><tr><td>PLAY</td><td>ROUTINE</td><td>Start and stop the routine</td></tr><tr><td>OCT-, OCT+</td><td>OCTAVE</td><td>Move all the keys lower or higher</td></tr><tr><td>SELECT knob</td><td>PERCH</td><td>Choose perch 1, 2, 3 or 4</td></tr><tr><td>ALGO knob</td><td>WINGBEAT</td><td>How fast the routine goes</td></tr><tr><td>PRESET knob</td><td>AGE</td><td>How well the next phrase is remembered</td></tr><tr><td>K1 knob</td><td>HEAD</td><td>Where the phrase starts</td></tr><tr><td>K2 knob</td><td>TAIL</td><td>Where the phrase ends</td></tr><tr><td>K3 knob</td><td>SWING</td><td>Where it goes round from</td></tr><tr><td>K4 knob</td><td>CHEEK</td><td>How wrongly it repeats</td></tr></tbody></table></div>
+<p>The buttons light up to tell you things. REC blinks while the parrot waits for a sound and stays lit while it listens. SAVE is lit when there is something the parrot will forget at power-off. FX is lit for the mirror, GLO for the cover, and SEL, LFO, EDIT and ARP for PECK, UPSIDE DOWN, SWING and WHOLE.</p>
+<p>On a perch with no phrase, SEL, ENV, ARP and the knobs K1 to K3 belong to the dog instead. See chapter 16.</p>
+<h2 id="s3"><span class="num">3</span>Teach it its first phrase</h2>
+<ol><li>Connect the computer as in chapter 1. Get something ready to play: a few words, a drum fill, a door slamming.</li><li>Press <strong>REC</strong>. The parrot tilts its head. A question mark hangs over it. It is waiting.</li><li>Play your sound on the computer. The parrot starts by itself the moment the sound arrives.</li><li>Stop the sound. A second and a half of quiet later, the parrot stops listening by itself. The top line says LEARNT and how long the phrase is.</li><li>Press the eighth key from the left, counting the black ones. That is middle C, and the parrot says the phrase back exactly as it heard it.</li><li>Try the other keys. Higher keys are faster and squeakier. Lower keys are slower and grumpier.</li><li>If you want to keep it, press <strong>SAVE</strong>. That is a cracker (chapter 17).</li></ol>
+<div class="figs"><figure class="shot"><img src="img/learnt.png" alt="The top line reads LEARNT 1.73 S, and the phrase is drawn as six blobs" loading="lazy"><figcaption>The top line reads LEARNT 1.73 S, and the phrase is drawn as six blobs</figcaption></figure></div>
+<p><em>Step 4: LEARNT, and the phrase's length in seconds on the top line.</em></p>
+<h2 id="s4"><span class="num">4</span>The screen at rest</h2>
+<div class="figs"><figure class="shot"><img src="img/empty-perch.png" alt="A parrot on a perch, a list of five settings beside it, the words THIS PERCH IS EMPTY, and four perches along the bottom" loading="lazy"><figcaption>A parrot on a perch, a list of five settings beside it, the words THIS PERCH IS EMPTY, and four perches along the bottom</figcaption></figure></div>
+<p><em>A brand new parrot. Nothing learnt, four empty perches.</em></p>
+<p>From the top:</p>
+<ul><li><strong>The top line</strong> shows the name PARROT and which <strong>perch</strong> you are on. Whenever you change something, it shows that instead for a moment.</li><li><strong>The parrot.</strong> It blinks when it is bored.</li><li><strong>Beside the parrot</strong>, five settings: AGE, EAR, CHEEK, WINGBEAT and KEYS. Under them, three small lamps: SWING, UPSIDE, and HELD or WHOLE.</li><li><strong>The middle band</strong> is where the phrase is drawn. This perch has none.</li><li><strong>The bottom</strong> shows the four perches, with the one you are on boxed. MEMORY shows how full the parrot's head is. EFFORT shows how hard the FM-1 is working. The row of little squares is the routine.</li></ul>
+<p>A <strong>perch</strong> is a place for one phrase. There are four. Turn <strong>SELECT</strong> to hop between them.</p>
+<div class="figs"><figure class="shot"><img src="img/phrase.png" alt="The same screen with a phrase drawn, GEN 1 beside PERCH 1, and a small bird on perch 1 with 1.73 next to it" loading="lazy"><figcaption>The same screen with a phrase drawn, GEN 1 beside PERCH 1, and a small bird on perch 1 with 1.73 next to it</figcaption></figure></div>
+<p><em>A perch that knows a phrase: a small bird sits on it, with the phrase's length in seconds. GEN 1 means it was heard at the window.</em></p>
+<h2 id="s5"><span class="num">5</span>Listening</h2>
+<div class="figs"><figure class="shot"><img src="img/waiting-at-window.png" alt="The parrot&#x27;s head tilted, a question mark above it, the words LISTENING AT THE WINDOW and WAITING FOR A SOUND" loading="lazy"><figcaption>The parrot's head tilted, a question mark above it, the words LISTENING AT THE WINDOW and WAITING FOR A SOUND</figcaption></figure></div>
+<p><em>REC pressed, nothing heard yet. Look for the question mark, and the red bar on the perch it will learn on.</em></p>
+<p>The parrot does not start until a sound arrives, so there is no rush. ROOM is how many seconds it can still remember. Press REC again now and it gives up: NEVER MIND.</p>
+<div class="figs"><figure class="shot"><img src="img/listening-at-window.png" alt="The crest is up, three arcs point at the parrot&#x27;s head, a red bar shows the loudness, HEARD 0.98 S" loading="lazy"><figcaption>The crest is up, three arcs point at the parrot's head, a red bar shows the loudness, HEARD 0.98 S</figcaption></figure></div>
+<p><em>A sound arrived. HEARD counts up, ROOM counts down, and the red strip at the bottom is the last few seconds of loudness.</em></p>
+<p>The white tick on the loudness bar is the line a sound must cross to wake the parrot. Very quiet sounds will not.</p>
+<p>It stops listening when any of these happens:</p>
+<ul><li>it has been quiet for a second and a half;</li><li>its memory is full;</li><li>you press REC again.</li></ul>
+<p>It keeps a quarter of a second of the quiet at the end and throws the rest away.</p>
+<p>REC on a perch that already knows a phrase does not wipe it at once. The parrot asks first:</p>
+<div class="figs"><figure class="shot"><img src="img/replace-asks.png" alt="The top line reads REC AGAIN REPLACES IT" loading="lazy"><figcaption>The top line reads REC AGAIN REPLACES IT</figcaption></figure></div>
+<p><em>Press REC again within two and a half seconds to replace the phrase. Do nothing and it is safe.</em></p>
+<h2 id="s6"><span class="num">6</span>Repeating: the keys</h2>
+<div class="figs"><figure class="shot"><img src="img/singing.png" alt="The parrot with its beak open, two notes above it, a red line in the phrase" loading="lazy"><figcaption>The parrot with its beak open, two notes above it, a red line in the phrase</figcaption></figure></div>
+<p><em>A key is held. The beak opens, notes drift up, and the red line travels along the phrase.</em></p>
+<ul><li>Middle C says the phrase as it was heard.</li><li>Each key to the right is a little faster and higher. Twelve keys up is twice as fast and half as long.</li><li>Each key to the left is slower and lower.</li><li>You can hold up to eight keys at once. The parrot has a lot to say.</li><li>Press harder and it is louder.</li><li><strong>OCT+</strong> and <strong>OCT-</strong> move every key up or down by twelve, two steps each way.</li></ul>
+<div class="figs"><figure class="shot"><img src="img/octave-up.png" alt="The top line reads OCTAVE +1" loading="lazy"><figcaption>The top line reads OCTAVE +1</figcaption></figure></div>
+<p><em>OCT+ pressed once. Every key is now twelve keys higher, so middle C has slid off the left end. OCT- brings it back.</em></p>
+<p>On a perch with no phrase the keys make the parrot's own <strong>squawk</strong>, so it is never silent.</p>
+<h2 id="s7"><span class="num">7</span>Head, tail and swing</h2>
+<p>A phrase does not have to be said from the very beginning to the very end.</p>
+<div class="figs"><figure class="shot"><img src="img/head-moved.png" alt="The top line reads HEAD 0.20 S and the first blob of the phrase has turned grey" loading="lazy"><figcaption>The top line reads HEAD 0.20 S and the first blob of the phrase has turned grey</figcaption></figure></div>
+<p><em>K1 turned right. The white flag on the left is the head. The grey part before it will not be said.</em></p>
+<div class="figs"><figure class="shot"><img src="img/tail-moved.png" alt="The top line reads TAIL 1.47 S and the right-hand flag has moved in" loading="lazy"><figcaption>The top line reads TAIL 1.47 S and the right-hand flag has moved in</figcaption></figure></div>
+<p><em>K2 turned left. The flag on the right is the tail. The phrase now stops there.</em></p>
+<p>Each click of the knob moves the flag a two-hundredth of the phrase.</p>
+<div class="figs"><figure class="shot"><img src="img/swing-on.png" alt="The SWING lamp is lit, an orange line stands in the phrase and an orange bar runs from it to the tail" loading="lazy"><figcaption>The SWING lamp is lit, an orange line stands in the phrase and an orange bar runs from it to the tail</figcaption></figure></div>
+<p><em>K3 turned: the swing. The orange bar marks the part that goes round and round while a key is held.</em></p>
+<p>Turning <strong>K3</strong> switches the swing on and sets where it starts. With the swing on, a held key says the phrase from the head, and when it reaches the tail it jumps back to the orange line and carries on, for as long as you hold. <strong>EDIT</strong> switches the swing on and off without moving it.</p>
+<h2 id="s8"><span class="num">8</span>Upside down, and its breath</h2>
+<div class="figs"><figure class="shot"><img src="img/upside-down.png" alt="The top line reads HANGING UPSIDE DOWN and the UPSIDE lamp is lit" loading="lazy"><figcaption>The top line reads HANGING UPSIDE DOWN and the UPSIDE lamp is lit</figcaption></figure></div>
+<p><em>LFO pressed. The red line now starts at the tail and travels left.</em></p>
+<p><strong>LFO</strong> hangs the parrot upside down. It says the phrase backwards, from the tail to the head. Press LFO again to put it upright. (The drawn parrot stays the right way up. It has its dignity.)</p>
+<div class="figs"><figure class="shot"><img src="img/breath-whole.png" alt="The top line reads BREATH WHOLE and the last lamp says WHOLE" loading="lazy"><figcaption>The top line reads BREATH WHOLE and the last lamp says WHOLE</figcaption></figure></div>
+<p><em>ARP pressed. The last lamp changed from HELD to WHOLE.</em></p>
+<p><strong>ARP</strong> sets the breath:</p>
+<ul><li><strong>HELD</strong>: it stops when you let go of the key.</li><li><strong>WHOLE</strong>: a quick tap is enough. It carries on to the tail by itself.</li></ul>
+<p>With the swing on, letting go always stops it, or it would never shut up.</p>
+<h2 id="s9"><span class="num">9</span>Seeds: pecking a phrase apart</h2>
+<p>Press <strong>SEL</strong>. KEYS changes from SING to <strong>PECK</strong>. The phrase is now split into <strong>seeds</strong>, and each white key says one seed.</p>
+<div class="figs"><figure class="shot"><img src="img/seeds-by-ear.png" alt="KEYS reads PECK 6 EAR and six orange ticks stand in the phrase, one at the start of each blob" loading="lazy"><figcaption>KEYS reads PECK 6 EAR and six orange ticks stand in the phrase, one at the start of each blob</figcaption></figure></div>
+<p><em>Seeds BY EAR. The parrot found six places where a sound begins, and put a seed at each.</em></p>
+<ul><li>The white key furthest left says the first seed, the next white key the second, and so on.</li><li>If there are fewer seeds than white keys, the keys start again from the first seed.</li><li>A black key says the seed of the white key just to its left, but twice as fast.</li><li>The white keys that hold a seed glow.</li></ul>
+<div class="figs"><figure class="shot"><img src="img/pecking.png" alt="The parrot singing, a red line inside the third seed" loading="lazy"><figcaption>The parrot singing, a red line inside the third seed</figcaption></figure></div>
+<p><em>The third white key is held. Only the third seed is said.</em></p>
+<p><strong>ENV</strong> changes how the phrase is split:</p>
+<p>&lt;div class="shots" markdown="1"&gt;</p>
+<div class="figs"><figure class="shot"><img src="img/seeds-4.png" alt="SEEDS 4: four evenly spaced ticks" loading="lazy"><figcaption>SEEDS 4: four evenly spaced ticks</figcaption></figure><figure class="shot"><img src="img/seeds-8.png" alt="SEEDS 8: eight evenly spaced ticks" loading="lazy"><figcaption>SEEDS 8: eight evenly spaced ticks</figcaption></figure><figure class="shot"><img src="img/seeds-16.png" alt="SEEDS 16: sixteen evenly spaced ticks" loading="lazy"><figcaption>SEEDS 16: sixteen evenly spaced ticks</figcaption></figure></div>
+<p>&lt;/div&gt;</p>
+<p><em>ENV pressed once, twice and three times: 4, 8 and 16 equal seeds between head and tail. A fourth press goes back to BY EAR.</em></p>
+<p>BY EAR finds up to 16 seeds. It likes sounds with clear starts: words, drums, barks. A long smooth sound is one seed. Seeds only count between the head and the tail.</p>
+<h2 id="s10"><span class="num">10</span>Cheek: wrong on purpose</h2>
+<p><strong>K4</strong> is the cheek, from 0 to 100. Each click is two. A word beside the number tells you its mood.</p>
+<div class="figs"><figure class="shot"><img src="img/cheek-low.png" alt="The top line reads CHEEK 20 WOBBLY, and the bar under CHEEK is a fifth full" loading="lazy"><figcaption>The top line reads CHEEK 20 WOBBLY, and the bar under CHEEK is a fifth full</figcaption></figure></div>
+<p><em>Cheek 20: WOBBLY. It still sounds like the phrase, slightly seasick.</em></p>
+<div class="figs"><figure class="shot"><img src="img/cheek-high.png" alt="The top line reads CHEEK 100 FERAL, the bar is full and red, the crest is up" loading="lazy"><figcaption>The top line reads CHEEK 100 FERAL, the bar is full and red, the crest is up</figcaption></figure></div>
+<p><em>Cheek 100: FERAL. The bar turns red above 75. The raised crest is the parrot adding a squawk of its own.</em></p>
+<div class="table" tabindex="0" role="region" aria-label="Table: Cheek: wrong on purpose (Cheek, Word, What you hear)"><table><thead><tr><th>Cheek</th><th>Word</th><th>What you hear</th></tr></thead><tbody><tr><td>0</td><td>FAITHFUL</td><td>The phrase, as it heard it</td></tr><tr><td>2 to 25</td><td>WOBBLY</td><td>Each note a little out of tune, and drifting</td></tr><tr><td>26 to 50</td><td>CHEEKY</td><td>More drift, and a grainy crunch. From 42 it sometimes stutters: a short bit said again a few times</td></tr><tr><td>51 to 75</td><td>RUDE</td><td>Crunchier and duller, more stutters. From 62 it squawks over some notes</td></tr><tr><td>76 to 100</td><td>FERAL</td><td>A buzzing ruin of the phrase. At 100 it squawks over every note</td></tr></tbody></table></div>
+<p>The cheek changes what comes out, not what the parrot remembers. Turn it back to 0 and the phrase is as it was.</p>
+<h2 id="s11"><span class="num">11</span>The cage cover</h2>
+<div class="figs"><figure class="shot"><img src="img/cover-on.png" alt="A blue cloth hangs over the parrot with three Zs on it; its feet and tail show underneath" loading="lazy"><figcaption>A blue cloth hangs over the parrot with three Zs on it; its feet and tail show underneath</figcaption></figure></div>
+<p><em>GLO pressed: CAGE COVER ON. The parrot is asleep and silent.</em></p>
+<p><strong>GLO</strong> puts the cover on and takes it off. Under the cover the parrot makes no sound, whatever you press. The window is not covered: the computer's sound still comes through.</p>
+<h2 id="s12"><span class="num">12</span>The mirror: it learns from itself</h2>
+<p>Press <strong>FX</strong> so that EAR says <strong>MIRROR</strong>.</p>
+<div class="figs"><figure class="shot"><img src="img/ear-mirror.png" alt="The top line reads EAR MIRROR" loading="lazy"><figcaption>The top line reads EAR MIRROR</figcaption></figure></div>
+<p><em>FX pressed. EAR now says MIRROR, and the FX button lights.</em></p>
+<div class="figs"><figure class="shot"><img src="img/ear-window.png" alt="The top line reads EAR WINDOW" loading="lazy"><figcaption>The top line reads EAR WINDOW</figcaption></figure></div>
+<p><em>FX pressed again: back to the WINDOW.</em></p>
+<p>Now REC makes the parrot listen to its own voice:</p>
+<ol><li>Press <strong>REC</strong>. The parrot picks the next empty perch to learn on. The keys still play the perch you are on.</li><li>Play. One key, a handful of keys, seeds, the routine. Add cheek if you like.</li><li>Stop playing. After a second and a half of quiet the parrot stops listening and hops to the new perch.</li></ol>
+<div class="figs"><figure class="shot"><img src="img/waiting-at-mirror.png" alt="LISTENING IN THE MIRROR, WAITING FOR A SOUND, and perch 2&#x27;s bar is red" loading="lazy"><figcaption>LISTENING IN THE MIRROR, WAITING FOR A SOUND, and perch 2's bar is red</figcaption></figure></div>
+<p><em>REC pressed with the ear on the mirror. Perch 1 is boxed (the keys play it) and perch 2 is red (it will learn there).</em></p>
+<div class="figs"><figure class="shot"><img src="img/listening-at-mirror.png" alt="LISTENING IN THE MIRROR with the loudness bar red and HEARD 0.34 S" loading="lazy"><figcaption>LISTENING IN THE MIRROR with the loudness bar red and HEARD 0.34 S</figcaption></figure></div>
+<p><em>A key is held. The parrot is hearing itself say perch 1's phrase.</em></p>
+<div class="figs"><figure class="shot"><img src="img/generation-2.png" alt="GEN 2 beside PERCH 2, and a small bird on both perch 1 and perch 2" loading="lazy"><figcaption>GEN 2 beside PERCH 2, and a small bird on both perch 1 and perch 2</figcaption></figure></div>
+<p><em>Learnt. The parrot hopped to perch 2, and the top line says GEN 2: a copy of a copy.</em></p>
+<p>A phrase heard at the window is <strong>GEN 1</strong>. What the parrot learns from that is GEN 2, and from that GEN 3, as far as you like. Each one can be older, lower, backwards or cheekier than the last.</p>
+<div class="figs"><figure class="shot"><img src="img/generation-3.png" alt="GEN 3 beside PERCH 3; the phrase is longer and its blobs are in the opposite order" loading="lazy"><figcaption>GEN 3 beside PERCH 3; the phrase is longer and its blobs are in the opposite order</figcaption></figure></div>
+<p><em>GEN 3, taught from perch 2 played low and upside down by an OLD parrot. Compare its shape with GEN 2.</em></p>
+<p>Two things to know:</p>
+<ul><li>The parrot needs an empty perch to learn on. If all four know a phrase it says NO EMPTY PERCH. Make it forget one (chapter 14).</li><li>The cage cover does not stop the mirror. Cover the cage and it practises in silence.</li></ul>
+<h2 id="s13"><span class="num">13</span>The routine</h2>
+<p>The routine is a short pattern of key presses that the parrot repeats by itself. It is two bars long, in 32 steps. The row of squares along the bottom is the routine.</p>
+<div class="figs"><figure class="shot"><img src="img/routine-learning.png" alt="Three of the small squares are red and one is white" loading="lazy"><figcaption>Three of the small squares are red and one is white</figcaption></figure></div>
+<p><em>SEQ pressed and three keys played. Red squares hold a note. The white square is where the routine is now.</em></p>
+<p>To teach a routine:</p>
+<ol><li>Press <strong>SEQ</strong>. Its light comes on. Nothing moves yet.</li><li>Press a key. The routine starts on that key, and every key you press after it lands on the nearest step.</li><li>It goes round and round. Add more keys on any lap.</li><li>Press <strong>SEQ</strong> again. The routine keeps what it learnt and carries on playing.</li></ol>
+<div class="figs"><figure class="shot"><img src="img/routine-playing.png" alt="The top line reads ROUTINE GO, the parrot&#x27;s beak is open, the squares with notes are orange" loading="lazy"><figcaption>The top line reads ROUTINE GO, the parrot's beak is open, the squares with notes are orange</figcaption></figure></div>
+<p><em>PLAY pressed. The routine plays by itself and the parrot bobs along.</em></p>
+<ul><li><strong>PLAY</strong> starts and stops it.</li><li><strong>ALGO</strong> is the <strong>wingbeat</strong>: how fast it goes, from 40 to 240 beats a minute.</li><li><strong>SEQ held for a second</strong> forgets the routine.</li></ul>
+<div class="figs"><figure class="shot"><img src="img/wingbeat.png" alt="The top line reads WINGBEAT 140" loading="lazy"><figcaption>The top line reads WINGBEAT 140</figcaption></figure></div>
+<p><em>ALGO turned right. One click is one beat a minute.</em></p>
+<p>The routine plays whichever perch you are on. Turn SELECT while it runs and the same steps peck a different phrase.</p>
+<p>If the computer sends a MIDI clock, the parrot follows it instead of its own wingbeat:</p>
+<div class="figs"><figure class="shot"><img src="img/flock.png" alt="The fourth setting reads FLOCK 125 where WINGBEAT was" loading="lazy"><figcaption>The fourth setting reads FLOCK 125 where WINGBEAT was</figcaption></figure></div>
+<p><em>A clock is arriving. FLOCK shows the speed the parrot measures. It goes back to WINGBEAT half a second after the clock stops.</em></p>
+<h2 id="s14"><span class="num">14</span>Forgetting</h2>
+<div class="figs"><figure class="shot"><img src="img/forgotten.png" alt="The top line reads FORGOTTEN 3 and perch 3 is empty" loading="lazy"><figcaption>The top line reads FORGOTTEN 3 and perch 3 is empty</figcaption></figure></div>
+<p><em>HOME held for a second on perch 3. The bird has gone from perch 3 and the MEMORY bar is shorter.</em></p>
+<p>Hold <strong>HOME</strong> for a second and the perch you are on is emptied. Its space goes back to the memory. A short press does nothing but remind you: HOLD HOME TO FORGET.</p>
+<p>There is no undo. If the phrase had a cracker (chapter 17), switching the FM-1 off and on brings it back, as long as you have not given another cracker since.</p>
+<h2 id="s15"><span class="num">15</span>The ages</h2>
+<p>The parrot's memory is one size, shared by all four perches. Turn <strong>PRESET</strong> before you press REC to choose how the next phrase is remembered. A young parrot remembers a short phrase clearly. An old parrot remembers a long phrase badly.</p>
+<p>&lt;div class="shots" markdown="1"&gt;</p>
+<div class="figs"><figure class="shot"><img src="img/age-chick.png" alt="AGE CHICK 3.15 S" loading="lazy"><figcaption>AGE CHICK 3.15 S</figcaption></figure><figure class="shot"><img src="img/age-young.png" alt="AGE YOUNG 6.31 S" loading="lazy"><figcaption>AGE YOUNG 6.31 S</figcaption></figure><figure class="shot"><img src="img/age-grown.png" alt="AGE GROWN 12.63 S" loading="lazy"><figcaption>AGE GROWN 12.63 S</figcaption></figure><figure class="shot"><img src="img/age-old.png" alt="AGE OLD 25.26 S" loading="lazy"><figcaption>AGE OLD 25.26 S</figcaption></figure><figure class="shot"><img src="img/age-ancient.png" alt="AGE ANCIENT 50.53 S" loading="lazy"><figcaption>AGE ANCIENT 50.53 S</figcaption></figure></div>
+<p>&lt;/div&gt;</p>
+<p><em>PRESET at each of its five ages. The top line shows how many seconds would fit in the memory that is free.</em></p>
+<div class="table" tabindex="0" role="region" aria-label="Table: The ages (Age, An empty memory holds, How it sounds)"><table><thead><tr><th>Age</th><th>An empty memory holds</th><th>How it sounds</th></tr></thead><tbody><tr><td>CHICK</td><td>3.15 seconds</td><td>As clear as the FM-1 can be</td></tr><tr><td>YOUNG</td><td>6.31 seconds</td><td>Clear, a little less sparkle. It starts here</td></tr><tr><td>GROWN</td><td>12.63 seconds</td><td>The same, with a faint grit in quiet parts</td></tr><tr><td>OLD</td><td>25.26 seconds</td><td>Dull, like a phone call, and gritty</td></tr><tr><td>ANCIENT</td><td>50.53 seconds</td><td>Under a pillow, down a well</td></tr></tbody></table></div>
+<p>The age belongs to the phrase, not the parrot. One perch can hold a CHICK phrase and the next an ANCIENT one. Changing AGE afterwards changes nothing already learnt. Everything is remembered in mono.</p>
+<h2 id="s16"><span class="num">16</span>A visitor: the dog</h2>
+<p>A dog sometimes comes to sit by the perch. While it visits, the keys on <strong>a perch with no phrase</strong> are the dog's voice in place of the squawk. The parrot finds the dog fascinating and will learn anything it says.</p>
+<div class="figs"><figure class="shot"><img src="img/dog-visiting.png" alt="A brown dog sits to the right of the perch looking up; KEYS reads HOUND and the words A HOUND IS VISITING" loading="lazy"><figcaption>A brown dog sits to the right of the perch looking up; KEYS reads HOUND and the words A HOUND IS VISITING</figcaption></figure></div>
+<p><em>SEL pressed on a perch with no phrase. The lamps under the settings are now the dog's: GROWL, WHINE, PANTING.</em></p>
+<p>Go to a perch with no phrase, then:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table: A visitor: the dog (Control, What the dog does)"><table><thead><tr><th>Control</th><th>What the dog does</th></tr></thead><tbody><tr><td>SEL</td><td>Comes in. Press again and it goes home</td></tr><tr><td>A key, pressed hard</td><td>Barks</td></tr><tr><td>A key, pressed gently</td><td>A plain woof on that note</td></tr><tr><td>A second key while the first is held</td><td>Howls: its voice slides from one note to the other. Let the second go and it slides back</td></tr><tr><td>K1</td><td>GROWL, 0 to 16</td></tr><tr><td>K2</td><td>WHINE, 0 to 16</td></tr><tr><td>K3</td><td>HOWL: how long the slide takes, 0 (a snap) to 16 (most of a second). It starts at 8</td></tr><tr><td>ARP</td><td>PANTING, yes or no</td></tr><tr><td>ENV</td><td>The kind of dog</td></tr></tbody></table></div>
+<div class="figs"><figure class="shot"><img src="img/dog-bark.png" alt="Three white strokes above the dog&#x27;s nose; the parrot is looking down at it with its crest up" loading="lazy"><figcaption>Three white strokes above the dog's nose; the parrot is looking down at it with its crest up</figcaption></figure></div>
+<p><em>A hard key press: a bark. The parrot looks down at the dog whenever it speaks.</em></p>
+<div class="figs"><figure class="shot"><img src="img/dog-howl.png" alt="The dog&#x27;s head is tipped back" loading="lazy"><figcaption>The dog's head is tipped back</figcaption></figure></div>
+<p><em>A second key pressed over a held one: a howl, head back.</em></p>
+<div class="figs"><figure class="shot"><img src="img/dog-growl.png" alt="The top line reads GROWL 8 and the GROWL lamp is lit" loading="lazy"><figcaption>The top line reads GROWL 8 and the GROWL lamp is lit</figcaption></figure></div>
+<p><em>K1 turned to 8. The GROWL lamp lights when there is any growl at all.</em></p>
+<div class="figs"><figure class="shot"><img src="img/dog-panting.png" alt="The top line reads PANTING YES, the lamp is lit, and a pink tongue hangs from the dog&#x27;s mouth" loading="lazy"><figcaption>The top line reads PANTING YES, the lamp is lit, and a pink tongue hangs from the dog's mouth</figcaption></figure></div>
+<p><em>ARP pressed: PANTING. Look for the tongue.</em></p>
+<p>There are four kinds of dog. ENV steps through them: HOUND, MASTIFF, TERRIER, COLLIE.</p>
+<p>&lt;div class="shots" markdown="1"&gt;</p>
+<div class="figs"><figure class="shot"><img src="img/dog-mastiff.png" alt="DOG MASTIFF: a large fawn dog with a dark muzzle" loading="lazy"><figcaption>DOG MASTIFF: a large fawn dog with a dark muzzle</figcaption></figure><figure class="shot"><img src="img/dog-terrier.png" alt="DOG TERRIER: a small white dog with ears up" loading="lazy"><figcaption>DOG TERRIER: a small white dog with ears up</figcaption></figure><figure class="shot"><img src="img/dog-collie.png" alt="DOG COLLIE: a tan dog with a white muzzle" loading="lazy"><figcaption>DOG COLLIE: a tan dog with a white muzzle</figcaption></figure></div>
+<p>&lt;/div&gt;</p>
+<p><em>The MASTIFF is big and deep, the TERRIER small and sharp, the COLLIE in between. The HOUND is the one in the pictures above.</em></p>
+<p>To teach the parrot what the dog says, use the mirror, exactly as in chapter 12: FX until EAR says MIRROR, REC, play the dog, stop.</p>
+<div class="figs"><figure class="shot"><img src="img/dog-teaching.png" alt="LISTENING IN THE MIRROR with the dog beside the perch and perch 4&#x27;s bar red" loading="lazy"><figcaption>LISTENING IN THE MIRROR with the dog beside the perch and perch 4's bar red</figcaption></figure></div>
+<p><em>The dog barks and the parrot listens. It will learn on perch 4.</em></p>
+<div class="figs"><figure class="shot"><img src="img/dog-learnt.png" alt="PERCH 4, GEN 1, KEYS SING: the parrot&#x27;s beak is open and the dog is watching" loading="lazy"><figcaption>PERCH 4, GEN 1, KEYS SING: the parrot's beak is open and the dog is watching</figcaption></figure></div>
+<p><em>The parrot hopped to perch 4 and now says the dog's bark and howl itself. The dog is still there, unimpressed.</em></p>
+<p>Now the dog's phrase is the parrot's. Play it high, upside down, pecked apart at the barks, or with full cheek. Turn SELECT back to a perch with no phrase to hear the dog itself again.</p>
+<p>The dog only has the keys on a perch with no phrase. On a perch that knows one, SEL, ENV, ARP and the knobs do what the earlier chapters say. So if all four perches are full, make the parrot forget one before you ask the dog in.</p>
+<h2 id="s17"><span class="num">17</span>Crackers: what it remembers</h2>
+<p>Switch the FM-1 off and the parrot forgets <strong>everything</strong> it has not had a cracker for. Phrases, settings, routine, all of it.</p>
+<p>Press <strong>SAVE</strong> to give it a cracker.</p>
+<div class="figs"><figure class="shot"><img src="img/cracker.png" alt="The top line reads CRACKER with a bar beside it, half eaten from the left" loading="lazy"><figcaption>The top line reads CRACKER with a bar beside it, half eaten from the left</figcaption></figure></div>
+<p><em>A cracker going down. The bar is eaten from left to right.</em></p>
+<div class="figs"><figure class="shot"><img src="img/cracker-eaten.png" alt="The top line reads CRACKER EATEN" loading="lazy"><figcaption>The top line reads CRACKER EATEN</figcaption></figure></div>
+<p><em>Done. Everything is safe.</em></p>
+<p>A cracker keeps:</p>
+<ul><li>the phrases on all four perches, with their head, tail, swing, seeds and lamps;</li><li>the age, the ear, the cheek, the wingbeat, the octave and the cage cover;</li><li>the routine;</li><li>the dog, if it is visiting, and how you set it.</li></ul>
+<p>While the cracker goes down the parrot is silent and ignores the controls. It takes a second or two.</p>
+<p>The <strong>SAVE</strong> button is lit whenever something has changed since the last cracker. If it is lit and you switch off, that change is lost and the parrot comes back as it was at its last cracker.</p>
+<p>If the top line ever says CRACKER DROPPED, the cracker did not go down properly. Press SAVE again.</p>
+<h2 id="s18"><span class="num">18</span>MIDI in</h2>
+<p>Plugged into a computer, the FM-1 is also a MIDI device called <strong>FM-3000 Parrot</strong>.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table: MIDI in (Send it, And the parrot)"><table><thead><tr><th>Send it</th><th>And the parrot</th></tr></thead><tbody><tr><td>Notes, on any channel</td><td>Speaks, as if you pressed that key. Note 60 is middle C. Harder notes are louder</td></tr><tr><td>The mod wheel (controller 1)</td><td>Sets the cheek, 0 to 100</td></tr><tr><td>Clock, with Start and Stop</td><td>Runs the routine in time with the sender (FLOCK)</td></tr><tr><td>Controller 120 or higher</td><td>Stops all sound at once</td></tr></tbody></table></div>
+<p>In PECK, note 53 (the F below middle C) is the first seed and each white note above it is the next. With the dog visiting, a note of velocity 112 or more is a bark.</p>
+<p>The FM-1's own keys also send their notes to the computer.</p>
+<hr>
+<h2 id="s19"><span class="num">19</span>For people who want the sampler words</h2>
+<p>The parrot will not say these out loud, but here is what is really going on.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table: For people who want the sampler words (Parrot word, Sampler word)"><table><thead><tr><th>Parrot word</th><th>Sampler word</th></tr></thead><tbody><tr><td>Perch</td><td>Sample slot. Four of them share one block of sample memory</td></tr><tr><td>Phrase</td><td>A mono sample</td></tr><tr><td>Teach, listen</td><td>Record, with a threshold start at -40 dB and a short pre-roll</td></tr><tr><td>Window</td><td>USB audio from the computer, both channels mixed to mono</td></tr><tr><td>Mirror</td><td>Resampling: recording the instrument's own output, after the cheek, before the mute</td></tr><tr><td>Age</td><td>Sample rate and bit depth: 44.1 kHz 16-bit, 22 kHz 16-bit, 22 kHz 8-bit, 11 kHz 8-bit, 5.5 kHz 8-bit</td></tr><tr><td>Head, tail</td><td>Sample start and end points</td></tr><tr><td>Swing</td><td>Loop, forwards, from the loop point to the end point</td></tr><tr><td>Upside down</td><td>Reverse playback</td></tr><tr><td>Breath: held, whole</td><td>Gated or one-shot playback</td></tr><tr><td>Keys: sing</td><td>Chromatic pitched playback, root note C4, linear interpolation, 8 voices</td></tr><tr><td>Keys: peck, seeds</td><td>Slice playback. 4, 8 or 16 equal slices, or slices at detected onsets (up to 16)</td></tr><tr><td>Cheek</td><td>A macro: random pitch drift up to a semitone and a half, bit reduction from 16 down to 4 bits, sample-rate reduction down to every twelfth sample, random stutter, and a mixed-in synth squawk</td></tr><tr><td>Squawk</td><td>The built-in synth voice: a sawtooth through two formant filters</td></tr><tr><td>Generation</td><td>How many times a sample has been resampled</td></tr><tr><td>Routine</td><td>A 32-step pattern recorder at sixteenth notes, four notes a step, quantised to the nearest step</td></tr><tr><td>Wingbeat</td><td>Tempo, 40 to 240 BPM</td></tr><tr><td>Flock</td><td>External MIDI clock</td></tr><tr><td>Cracker</td><td>Save to flash memory</td></tr><tr><td>Cage cover</td><td>Mute of the instrument (not of USB audio passing through)</td></tr><tr><td>Forget</td><td>Delete a sample</td></tr><tr><td>Memory, effort</td><td>Sample memory used; audio processor load in percent</td></tr><tr><td>Visitor, the dog</td><td>A guest synth voice (a formant bass voice) on the keys: velocity 112 or more is an accent (bark), legato is a glide (howl), K3 is the glide time</td></tr></tbody></table></div>
+<p>The audio the FM-1 sends back to the computer over USB carries the parrot and the window together, at full level whatever MASTER says, so a recording program can record it.</p>
+<h2 id="s20"><span class="num">20</span>What to know</h2>
+<p>Honestly:</p>
+<ul><li><strong>PARROT has never run on a real FM-1.</strong> It has been checked in a simulator on a Mac and in an emulator of the FM-1's chip. Both say it works. Neither is the real thing.</li><li><strong>It has never heard a real computer.</strong> In the simulator a sound file stands in for the computer. How a real Mac or PC behaves as the window is not known yet.</li><li><strong>Nobody has listened to it.</strong> Its sound has been measured, not heard. Whether the squawk sounds like a parrot, or the dog like a dog, is for your ears.</li><li><strong>How long a cracker takes on a real FM-1 is a guess.</strong> One to three seconds is expected.</li><li><strong>How hard "a hard key press" is</strong> depends on the real keys, which have not been tried.</li><li>The pictures in this guide come from the simulator. The glowing keys and button lights cannot be shown in them.</li></ul>
+</main>
+</div>
+</body>
+</html>
