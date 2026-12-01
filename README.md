@@ -1,5 +1,9 @@
 # PARROT
 
+> **Just want to use it? You don't need anything on this page.**
+> Go to **[https://type-two.github.io/parrot-fm/](https://type-two.github.io/parrot-fm/)**: play it in your browser, or plug in your FM-1 and press Install (Chrome or Edge).
+> The same page puts M-VAVE's own firmware back whenever you like. Everything below is for people who want the code.
+
 A lo-fi resampler for the FM-1 that is a parrot. It listens to a computer over USB (the **window**) or to its own
 output (the **mirror**), keeps what it heard on one of four **perches**, and repeats it across the keys: in pitch,
 pecked apart into **seeds**, upside down, and as wrongly as the **cheek** knob says. The player never sees a sampler
@@ -153,4 +157,4 @@ The guide with pictures is `apps/parrot/docs/guide.html`.
 
 Made by Monster Robot Soft. Apache-2.0 (`LICENSE`): use it, change it, share it, and keep `NOTICE` with it, which
 says who made it first. It is built on [fm1-base](https://github.com/charlesvestal/fm1-base) by Charles Vestal and
-felucca-bsp by Leo Kuroshita (`base/`, MPL-2.0). This repository is made from FM-3000 (`e38b61c`), where the work is done.
+felucca-bsp by Leo Kuroshita (`base/`, MPL-2.0). This repository is made from FM-3000 (`5a43d49`), where the work is done.
