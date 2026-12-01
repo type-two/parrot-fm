@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MPL-2.0
+# PARROT's words for a screen reader (fm1-reader): the text on the screen <TAB> what to say.
+# url: https://charlesvestal.github.io/fm1-base/words/
+PARROT	parrot
+GEN	generation
+REC AGAIN	record again

@@ -1,0 +1,159 @@
+# A visitor: a dog comes to sit beside the perch (lib/dogvoice). On a perch with no phrase the keys are then its
+# voice, not the parrot's squawk, and the mirror hears it: the parrot learns a bark, a howl and a run of barks.
+# tools/check_audio.py measures what the parrot says back against what the dog said.
+wait 600
+expect visitor 0
+# SEL on a perch with no phrase: who visits. ENV: which kind of dog
+tap SEL
+expect visitor 1
+expect kind 2
+tap ENV
+expect kind 3
+tap ENV
+expect kind 0
+tap ENV
+tap ENV
+expect kind 2
+# the three knobs are the dog's: GROWL, WHINE, HOWL (how long a howl takes to arrive); ARP is PANTING
+spin K1 4
+expect visitor_k1 4
+spin K1 -9
+expect visitor_k1 0
+spin K2 3
+expect visitor_k2 3
+spin K2 -3
+spin K3 2
+expect visitor_k3 10
+tap ARP
+expect visitor_k4 1
+tap ARP
+expect visitor_k4 0
+expect dirty 1
+# a key is the dog's voice
+midi 90 30 50
+wait 60
+expect squawk 1
+expect out_db >-200
+midi 80 30 00
+wait 700
+expect squawk 0
+# EAR: MIRROR, REC, and a hard key: a bark, learnt on perch 2
+tap FX
+tap REC
+expect teach 1
+usb_rec dog_bark.wav
+midi 90 30 7F
+wait 30
+expect teach 2
+wait 320
+midi 80 30 00
+wait 1900
+usb_recstop
+expect teach 0
+expect perch 2
+expect gen 1
+usb_rec parrot_bark_root.wav
+midi 90 3C 7F
+wait 900
+midi 80 3C 00
+usb_recstop
+usb_rec parrot_bark_up.wav
+midi 90 48 7F
+wait 600
+midi 80 48 00
+usb_recstop
+# back to the perch with no phrase: a key held and a second pressed over it is a howl, A2 up to E3
+spin SELECT -1
+expect perch 1
+tap REC
+usb_rec dog_howl.wav
+midi 90 2D 50
+wait 500
+midi 90 34 50
+wait 900
+midi 80 2D 00
+midi 80 34 00
+wait 1900
+usb_recstop
+expect teach 0
+expect perch 3
+usb_rec parrot_howl_root.wav
+midi 90 3C 7F
+wait 1900
+midi 80 3C 00
+usb_recstop
+usb_rec parrot_howl_up.wav
+midi 90 48 7F
+wait 1100
+midi 80 48 00
+usb_recstop
+# four barks, at 0, 300, 650 and 900 ms
+spin SELECT -2
+expect perch 1
+tap REC
+usb_rec dog_barks.wav
+midi 90 30 7F
+wait 116
+midi 80 30 00
+wait 180
+midi 90 30 7F
+wait 116
+midi 80 30 00
+wait 230
+midi 90 34 7F
+wait 116
+midi 80 34 00
+wait 130
+midi 90 30 7F
+wait 116
+midi 80 30 00
+wait 1900
+usb_recstop
+expect teach 0
+expect perch 4
+# by ear, a seed at each bark (2.9 ms later: what it kept from before the first)
+expect seeds 4
+expect seed_ms0 <8
+expect seed_ms1 >296
+expect seed_ms1 <310
+expect seed_ms2 >646
+expect seed_ms2 <660
+expect seed_ms3 >896
+expect seed_ms3 <910
+# on a perch with a phrase SEL is KEYS again: PECK, and four white keys say the four barks, last first
+tap SEL
+expect flags 8
+expect visitor 1
+usb_rec parrot_barks_pecked.wav
+midi 90 3B 7F
+wait 200
+midi 80 3B 00
+wait 50
+midi 90 39 7F
+wait 200
+midi 80 39 00
+wait 50
+midi 90 37 7F
+wait 200
+midi 80 37 00
+wait 50
+midi 90 35 7F
+wait 200
+midi 80 35 00
+wait 100
+usb_recstop
+# the visit is kept by a cracker
+tap SAVE
+wait 2500
+expect cracker 0
+reboot
+wait 600
+expect visitor 1
+expect kind 2
+expect visitor_k3 10
+expect perches 3
+# SEL on the perch with no phrase again: the dog goes home, and the squawk is back
+spin SELECT -3
+expect perch 1
+tap SEL
+expect visitor 0

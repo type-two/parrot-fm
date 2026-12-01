@@ -1,0 +1,97 @@
+# What a cracker keeps (SAVE): the phrases on every perch, their points and seeds, the settings and the routine.
+# What was not given a cracker is gone after the power is off.
+wait 600
+tap REC
+usb_play ../../tests/wav/phrase.wav
+wait 3500
+expect teach 0
+spin SELECT 1
+spin PRESET 2
+tap REC
+usb_play ../../tests/wav/clicks.wav
+wait 3700
+expect teach 0
+expect perches 2
+expect page 3
+tap SEL
+spin K1 20
+spin K4 6
+spin ALGO -23
+expect bpm 97
+tap OCT+
+tap SEQ
+midi 90 40 64
+wait 30
+midi 80 40 00
+tap SEQ
+tap PLAY
+expect running 0
+expect notes 1
+spin SELECT -1
+spin K4 -6
+tap OCT-
+usb_rec keep_before.wav
+midi 90 3C 7F
+wait 2000
+midi 80 3C 00
+usb_recstop
+spin K4 6
+expect dirty 1
+expect store_writes 0
+# the cracker goes down a sector a frame; nothing sounds meanwhile
+tap SAVE
+expect cracker 1
+wait 2500
+expect cracker 0
+expect dirty 0
+expect store_writes 1
+# a third phrase, not given a cracker
+spin SELECT 2
+tap REC
+usb_play ../../tests/wav/tone440.wav
+wait 2900
+expect perches 3
+expect dirty 1
+reboot
+wait 600
+expect perches 2
+expect perch 1
+expect cheek 12
+expect bpm 97
+expect octave 0
+expect notes 1
+expect note_at0 64
+expect age 3
+expect dirty 0
+spin K4 -6
+usb_rec keep_after.wav
+midi 90 3C 7F
+wait 2000
+midi 80 3C 00
+usb_recstop
+spin SELECT 1
+expect page 3
+expect flags 8
+expect seeds 5
+expect head_ms >170
+expect gen 1
+spin SELECT 1
+expect len 0
+# a second cracker with nothing new in the phrases: the settings and the head sector only
+tap SAVE
+wait 2500
+expect cracker 0
+expect store_writes 2
+# the power goes off in the middle of a cracker: the perches come back empty, never wrong
+spin SELECT 1
+tap REC
+usb_play ../../tests/wav/sweep.wav
+wait 3400
+expect perches 3
+tap SAVE
+wait 100
+expect cracker 1
+reboot
+wait 600
+expect perches 0
+expect bpm 97

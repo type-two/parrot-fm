@@ -1,0 +1,252 @@
+# The guide's pictures (docs/img, named for what they show): ./build.sh parrot host, then from the repository's top
+#   apps/parrot/build/host/parrot_host apps/parrot/tests/screens.txt apps/parrot/docs/img
+# Every "shot" is a picture docs/MANUAL.md uses; a setting's picture is taken while its message is still up.
+wait 900
+shot empty-perch.png
+# AGE: PRESET, each with how much it would remember
+spin PRESET -1
+wait 150
+shot age-chick.png
+spin PRESET 1
+wait 150
+shot age-young.png
+spin PRESET 1
+wait 150
+shot age-grown.png
+spin PRESET 1
+wait 150
+shot age-old.png
+spin PRESET 1
+wait 150
+shot age-ancient.png
+spin PRESET -3
+# EAR: FX
+tap FX
+wait 150
+shot ear-mirror.png
+tap FX
+wait 150
+shot ear-window.png
+wait 1400
+# teaching at the window
+tap REC
+wait 1500
+shot waiting-at-window.png
+usb_play ../../tests/wav/phrase.wav
+wait 1000
+shot listening-at-window.png
+wait 2250
+shot learnt.png
+wait 1500
+shot phrase.png
+key 7 down 110
+wait 420
+shot singing.png
+key 7 up
+wait 300
+tap OCT+
+wait 150
+shot octave-up.png
+tap OCT-
+# head, tail, swing
+spin K1 24
+wait 150
+shot head-moved.png
+spin K2 -30
+wait 150
+shot tail-moved.png
+spin K3 60
+key 7 down 110
+wait 900
+shot swing-on.png
+key 7 up
+wait 300
+spin K1 -24
+spin K2 30
+tap EDIT
+# upside down, and the breath
+tap LFO
+key 7 down 110
+wait 500
+shot upside-down.png
+key 7 up
+tap LFO
+tap ARP
+wait 150
+shot breath-whole.png
+tap ARP
+wait 1400
+# seeds
+tap SEL
+wait 1400
+shot seeds-by-ear.png
+key w2 down 110
+wait 60
+shot pecking.png
+key w2 up
+tap ENV
+wait 150
+shot seeds-4.png
+tap ENV
+wait 150
+shot seeds-8.png
+tap ENV
+wait 150
+shot seeds-16.png
+tap ENV
+tap SEL
+# cheek, low and high
+spin K4 10
+wait 150
+shot cheek-low.png
+spin K4 40
+key 7 down 110
+wait 300
+shot cheek-high.png
+key 7 up
+wait 700
+spin K4 -50
+# the cage cover
+tap GLO
+wait 150
+shot cover-on.png
+tap GLO
+# the mirror: generations
+tap FX
+spin PRESET 1
+tap REC
+wait 1500
+shot waiting-at-mirror.png
+key 7 down 120
+wait 400
+shot listening-at-mirror.png
+wait 1500
+key 7 up
+wait 1900
+wait 1400
+shot generation-2.png
+spin PRESET 1
+tap LFO
+spin K4 10
+tap REC
+key 0 down 120
+wait 3200
+key 0 up
+wait 1900
+spin K4 -10
+wait 1400
+shot generation-3.png
+# REC at the window on a perch that knows a phrase asks first
+tap FX
+tap REC
+wait 150
+shot replace-asks.png
+wait 2700
+# the routine, on perch 1 with its seeds
+spin SELECT -2
+tap SEL
+spin ALGO 20
+wait 150
+shot wingbeat.png
+tap SEQ
+key w0 down 120
+wait 100
+key w0 up
+wait 300
+key w3 down 120
+wait 100
+key w3 up
+wait 500
+key w5 down 120
+wait 100
+key w5 up
+wait 700
+shot routine-learning.png
+tap SEQ
+tap PLAY
+tap PLAY
+wait 60
+shot routine-playing.png
+# a MIDI clock arrives: the flock leads
+midi FA 00 00
+clock 72 20
+shot flock.png
+midi FC 00 00
+wait 800
+# HOME held: perch 3 forgets
+spin SELECT 2
+press HOME
+wait 1100
+release HOME
+wait 150
+shot forgotten.png
+wait 1400
+# a cracker
+tap SAVE
+wait 150
+shot cracker.png
+wait 1000
+shot cracker-eaten.png
+wait 1500
+# the dog visits (perch 3 has no phrase)
+tap SEL
+wait 1400
+shot dog-visiting.png
+key 2 down 127
+wait 70
+shot dog-bark.png
+key 2 up
+wait 500
+key 2 down 80
+wait 300
+key 9 down 80
+wait 90
+shot dog-howl.png
+key 9 up
+key 2 up
+wait 600
+spin K1 8
+key 2 down 80
+wait 200
+shot dog-growl.png
+key 2 up
+spin K1 -8
+wait 600
+tap ARP
+key 2 down 80
+wait 320
+shot dog-panting.png
+key 2 up
+tap ARP
+wait 800
+tap ENV
+wait 150
+shot dog-mastiff.png
+tap ENV
+wait 150
+shot dog-terrier.png
+tap ENV
+wait 150
+shot dog-collie.png
+tap ENV
+wait 1400
+tap FX
+tap REC
+key 2 down 127
+wait 220
+shot dog-teaching.png
+key 2 up
+wait 300
+key 2 down 80
+wait 300
+key 9 down 80
+wait 500
+key 9 up
+key 2 up
+wait 2200
+wait 1400
+key 7 down 110
+wait 150
+shot dog-learnt.png
+key 7 up
+wait 500

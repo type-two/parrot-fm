@@ -1,0 +1,41 @@
+# Three recordings worth playing: the visiting hound says something (two barks, then a howl up and back down), the
+# parrot says it back faithfully, and again at full cheek.
+wait 600
+tap SEL
+expect visitor 1
+spin K3 3
+tap FX
+tap REC
+usb_rec demo_1_dog_says.wav
+midi 90 30 7F
+wait 140
+midi 80 30 00
+wait 160
+midi 90 30 7F
+wait 140
+midi 80 30 00
+wait 360
+midi 90 2D 5A
+wait 450
+midi 90 34 5A
+wait 800
+midi 80 34 00
+wait 900
+midi 80 2D 00
+wait 1900
+usb_recstop
+expect teach 0
+expect perch 2
+usb_rec demo_2_parrot_repeats.wav
+midi 90 3C 7F
+wait 3600
+midi 80 3C 00
+usb_recstop
+spin K4 50
+expect cheek 100
+usb_rec demo_3_parrot_full_cheek.wav
+midi 90 3C 7F
+wait 3600
+midi 80 3C 00
+wait 400
+usb_recstop

@@ -1,0 +1,72 @@
+# The routine: 32 steps (two bars of sixteenths) learnt from the keys and repeated; the wingbeat on ALGO; MIDI
+# clock from the flock when there is one.
+wait 600
+tap REC
+usb_play ../../tests/wav/clicks.wav
+wait 3700
+expect teach 0
+tap SEL
+tap ARP
+# 150 to the minute: a step every 100 ms
+spin ALGO 30
+expect bpm 150
+tap SEQ
+expect learning 1
+expect running 0
+# the first note starts it, on step 0
+midi 90 35 7F
+wait 20
+expect running 1
+expect step 0
+midi 80 35 00
+# 0.43 of the way into step 3: it belongs to step 3
+wait 321
+midi 90 37 7F
+wait 20
+midi 80 37 00
+# 0.7 of the way into step 7: it belongs to step 8, and is not said twice
+wait 407
+midi 90 39 7F
+wait 20
+midi 80 39 00
+expect notes 3
+expect note_at0 53
+expect note_at3 55
+expect note_at8 57
+wait 280
+tap SEQ
+expect learning 0
+expect running 1
+# round again: recorded from step 0 of the next lap
+wait 1970
+expect step 31
+usb_rec routine.wav
+wait 100
+expect step 0
+wait 3300
+usb_recstop
+tap PLAY
+wait 30
+expect running 0
+wait 500
+expect voices 0
+# the flock: 24 clocks to the beat at 125 to the minute; Start runs the routine in step with it
+midi FA 00 00
+clock 49 20
+expect ext 1
+expect ext_bpm >122
+expect ext_bpm <128
+expect running 1
+expect step 8
+midi FC 00 00
+wait 20
+expect running 0
+# the clock stops: its own wingbeat again
+wait 700
+expect ext 0
+# SEQ held: the routine is forgotten
+press SEQ
+wait 1100
+release SEQ
+wait 30
+expect notes 0

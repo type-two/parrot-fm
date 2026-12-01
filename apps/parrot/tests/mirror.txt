@@ -1,0 +1,105 @@
+# The mirror: the parrot learns from what it says itself, generation after generation, each onto the next empty
+# perch. tools/check_audio.py checks each generation says what was played to teach it.
+wait 600
+tap REC
+usb_play ../../tests/wav/phrase.wav
+wait 3500
+expect teach 0
+expect gen 1
+expect page 1
+# EAR: MIRROR. REC listens on perch 2 while the keys still play perch 1; it stops when the parrot goes quiet
+tap FX
+expect ear 1
+spin PRESET 1
+expect age 2
+tap REC
+expect teach 1
+expect perch 1
+wait 300
+expect teach 1
+usb_rec said_1.wav
+midi 90 3C 7F
+wait 100
+expect teach 2
+wait 1900
+midi 80 3C 00
+wait 1700
+usb_recstop
+expect teach 0
+expect perches 2
+expect perch 2
+expect gen 2
+expect page 2
+expect len_ms >1700
+expect len_ms <1760
+usb_rec gen_2.wav
+midi 90 3C 7F
+wait 2200
+midi 80 3C 00
+usb_recstop
+# a third generation: an octave down, upside down, a little cheek, as an old parrot (11 kHz, 8 bits)
+spin PRESET 1
+expect age 3
+tap LFO
+spin K4 10
+expect cheek 20
+tap REC
+expect teach 1
+usb_rec said_2.wav
+midi 90 30 7F
+wait 4200
+midi 80 30 00
+wait 1700
+usb_recstop
+expect teach 0
+expect perch 3
+expect gen 3
+expect page 3
+spin K4 -10
+expect cheek 0
+usb_rec gen_3.wav
+midi 90 3C 7F
+wait 4500
+midi 80 3C 00
+usb_recstop
+# under the cage cover it still hears itself: a fourth generation taught in silence
+tap GLO
+expect cover 1
+tap REC
+usb_rec said_3_covered.wav
+midi 90 3C 7F
+wait 4500
+midi 80 3C 00
+wait 1700
+usb_recstop
+expect teach 0
+expect perch 4
+expect gen 4
+tap GLO
+usb_rec gen_4.wav
+midi 90 3C 7F
+wait 4500
+midi 80 3C 00
+usb_recstop
+# every perch knows a phrase now: nowhere to learn the next
+tap REC
+expect teach 0
+expect perches 4
+# forget the first, and there is
+spin SELECT -3
+expect perch 1
+press HOME
+wait 1100
+release HOME
+expect perches 3
+spin SELECT 3
+expect perch 4
+tap REC
+expect teach 1
+midi 90 3C 7F
+wait 1000
+midi 80 3C 00
+wait 1800
+expect teach 0
+expect perch 1
+expect gen 5

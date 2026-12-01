@@ -1,0 +1,195 @@
+# What docs/MANUAL.md tells the player, held against the firmware: the words the top line says and the values the
+# guide names. If one of these fails, the guide or the firmware is wrong.
+wait 600
+listen
+wait 100
+# chapter 10: a click of K4 is two, and the words
+spin K4 1
+wait 20
+said CHEEK 2 WOBBLY
+spin K4 12
+wait 20
+said CHEEK 26 CHEEKY
+spin K4 13
+wait 20
+said CHEEK 52 RUDE
+spin K4 12
+wait 20
+said CHEEK 76 FERAL
+spin K4 -50
+wait 20
+said CHEEK 0 FAITHFUL
+# chapter 15: the ages and what an empty memory holds
+spin PRESET -1
+wait 20
+said AGE CHICK 3.15 S
+spin PRESET 1
+wait 20
+said AGE YOUNG 6.31 S
+spin PRESET 1
+wait 20
+said AGE GROWN 12.63 S
+spin PRESET 1
+wait 20
+said AGE OLD 25.26 S
+spin PRESET 1
+wait 20
+said AGE ANCIENT 50.53 S
+spin PRESET -3
+# chapter 6: two octaves each way
+tap OCT+
+tap OCT+
+tap OCT+
+expect octave 2
+tap OCT-
+tap OCT-
+tap OCT-
+tap OCT-
+tap OCT-
+expect octave -2
+tap OCT+
+tap OCT+
+# chapter 13: the wingbeat's ends
+spin ALGO 500
+expect bpm 240
+spin ALGO -500
+expect bpm 40
+spin ALGO 80
+# chapter 14: a short press of HOME only reminds
+tap HOME
+wait 20
+said HOLD HOME TO FORGET
+# chapter 5: REC, then REC again while it waits
+tap REC
+tap REC
+wait 30
+said NEVER MIND
+# chapter 3: learnt, and middle C (the eighth key) says it
+tap REC
+usb_play ../../tests/wav/tone440.wav
+wait 2900
+said LEARNT 1.25 S
+key 7 down 100
+wait 60
+expect voices 1
+key 7 up
+wait 100
+# chapter 5: REC on a perch that knows a phrase asks, and the question lapses after two and a half seconds
+tap REC
+wait 20
+said REC AGAIN REPLACES IT
+expect teach 0
+wait 2600
+tap REC
+expect teach 0
+wait 2600
+# chapter 8: the words for LFO and ARP
+tap LFO
+wait 20
+said HANGING UPSIDE DOWN
+tap LFO
+tap ARP
+wait 20
+said BREATH WHOLE
+tap ARP
+# chapter 9: SEL and ENV
+tap SEL
+wait 20
+said KEYS PECK
+tap ENV
+wait 20
+said SEEDS 4
+tap ENV
+tap ENV
+tap ENV
+wait 20
+said SEEDS 1 BY EAR
+tap SEL
+# chapter 12: the mirror needs an empty perch
+tap FX
+wait 20
+said EAR MIRROR
+tap REC
+midi 90 3C 7F
+wait 300
+midi 80 3C 00
+wait 1800
+expect perch 2
+expect gen 2
+tap REC
+midi 90 3C 7F
+wait 300
+midi 80 3C 00
+wait 1800
+expect perch 3
+tap REC
+midi 90 3C 7F
+wait 300
+midi 80 3C 00
+wait 1800
+expect perch 4
+expect gen 4
+tap REC
+wait 20
+said NO EMPTY PERCH
+# chapter 14: HOME held forgets; chapter 16: on the perch with no phrase SEL asks the dog in, ENV goes
+# HOUND, MASTIFF, TERRIER, COLLIE, and K3 starts at 8
+press HOME
+wait 1100
+release HOME
+wait 20
+said FORGOTTEN 4
+tap SEL
+wait 20
+said VISITOR HOUND
+tap ENV
+wait 20
+said DOG MASTIFF
+tap ENV
+wait 20
+said DOG TERRIER
+tap ENV
+wait 20
+said DOG COLLIE
+tap ENV
+expect visitor_k3 8
+spin K1 99
+expect visitor_k1 16
+spin K1 -99
+tap ARP
+wait 20
+said PANTING YES
+tap ARP
+# chapter 11 and 17: the cover and the octave are kept by a cracker; SEQ and PLAY's words
+tap GLO
+tap OCT+
+tap SEQ
+wait 20
+said ROUTINE LEARNING
+tap SEQ
+wait 20
+said ROUTINE KEPT
+tap SAVE
+wait 20
+said CRACKER
+wait 2500
+said CRACKER EATEN
+reboot
+wait 600
+expect cover 1
+expect octave 1
+expect visitor 1
+expect perches 3
+expect ear 1
+# chapter 18: controller 1 is the cheek, controller 120 stops all sound
+tap GLO
+spin SELECT -3
+midi 90 3C 7F
+wait 60
+expect voices 1
+midi B0 78 00
+wait 30
+expect voices 0
+midi B0 01 40
+wait 20
+expect cheek 50

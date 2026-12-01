@@ -1,0 +1,171 @@
+# Teach from the window (usb_play stands in for the computer), then repeat on the keys. tools/check_audio.py
+# measures the recordings (pitch, length, level, the right way round).
+wait 600
+expect perches 0
+expect age 1
+# REC: it waits for a sound; nothing arrives, so it goes on waiting
+tap REC
+expect teach 1
+wait 400
+expect teach 1
+expect len 0
+# a second of 440 Hz arrives: it listens, and stops by itself a second and a half after the sound ends
+usb_play ../../tests/wav/tone440.wav
+wait 200
+expect teach 2
+expect usb 1
+expect in_db >-80
+wait 2600
+expect teach 0
+expect perches 1
+expect page 1
+expect gen 1
+# a second of sound, the quarter second kept after it, and the 2.9 ms from just before it
+expect len_ms >1245
+expect len_ms <1262
+expect dirty 1
+# the root key (C4) says it back as it heard it
+usb_rec tone_root.wav
+midi 90 3C 7F
+wait 100
+expect voices 1
+wait 1400
+expect voices 0
+midi 80 3C 00
+usb_recstop
+# an octave up: twice the pitch in half the time
+usb_rec tone_oct_up.wav
+midi 90 48 7F
+wait 800
+expect voices 0
+midi 80 48 00
+usb_recstop
+# an octave down
+usb_rec tone_oct_down.wav
+midi 90 30 7F
+wait 2700
+expect voices 0
+midi 80 30 00
+usb_recstop
+# several notes at once
+midi 90 3C 7F
+midi 90 40 7F
+midi 90 43 7F
+midi 90 48 7F
+wait 100
+expect voices 4
+midi 80 3C 00
+midi 80 40 00
+midi 80 43 00
+midi 80 48 00
+wait 100
+expect voices 0
+# the second perch, a rising sweep
+spin SELECT 1
+expect perch 2
+tap REC
+usb_play ../../tests/wav/sweep.wav
+wait 3400
+expect teach 0
+expect perches 2
+expect len_ms >1745
+expect len_ms <1762
+usb_rec sweep_upright.wav
+midi 90 3C 7F
+wait 1900
+midi 80 3C 00
+usb_recstop
+# upside down: the same sweep, falling
+tap LFO
+expect flags 2
+usb_rec sweep_upside_down.wav
+midi 90 3C 7F
+wait 1900
+midi 80 3C 00
+usb_recstop
+tap LFO
+# head and tail: the middle half only
+spin K1 50
+expect head_ms >430
+expect head_ms <445
+spin K2 -50
+expect tail_ms >1305
+expect tail_ms <1320
+usb_rec sweep_middle.wav
+midi 90 3C 7F
+wait 1200
+expect voices 0
+midi 80 3C 00
+usb_recstop
+# the swing: it goes round from the swing point to the tail for as long as the key is held
+spin K3 50
+expect flags 1
+usb_rec sweep_swing.wav
+midi 90 3C 7F
+wait 2500
+expect voices 1
+midi 80 3C 00
+wait 100
+expect voices 0
+usb_recstop
+# an old parrot: four times less often and in 8 bits; a longer phrase fits
+spin SELECT 1
+spin PRESET 2
+expect age 3
+expect room_ms >13000
+tap REC
+usb_play ../../tests/wav/tone440.wav
+wait 3000
+expect teach 0
+expect page 3
+expect len_ms >1245
+expect len_ms <1270
+usb_rec tone_old.wav
+midi 90 3C 7F
+wait 1500
+midi 80 3C 00
+usb_recstop
+# forget the sweep (HOME held on perch 2): its memory is given back, and the phrase after it still says the same
+expect used >140000
+spin SELECT -1
+expect perch 2
+press HOME
+wait 1100
+release HOME
+expect perches 2
+expect len 0
+expect used <70000
+spin SELECT 1
+expect perch 3
+usb_rec tone_old_moved.wav
+midi 90 3C 7F
+wait 1500
+midi 80 3C 00
+usb_recstop
+# REC on a perch that knows a phrase asks first; REC again replaces it. A chick this time (44.1 kHz, 16 bits)
+spin PRESET -3
+expect age 0
+tap REC
+expect teach 0
+tap REC
+expect teach 1
+usb_play ../../tests/wav/phrase.wav
+wait 3400
+expect teach 0
+expect page 0
+expect perches 2
+expect len_ms >1700
+expect len_ms <1760
+usb_rec phrase_chick.wav
+midi 90 3C 7F
+wait 2000
+midi 80 3C 00
+usb_recstop
+# REC while it waits: never mind
+spin SELECT 1
+tap REC
+expect teach 1
+tap REC
+wait 30
+expect teach 0
+expect perches 2

@@ -1,0 +1,59 @@
+# The cheek: how wrongly it repeats. The same second of 440 Hz at CHEEK 0, 20, 50, 80 and 100.
+wait 600
+tap REC
+usb_play ../../tests/wav/tone440.wav
+wait 2900
+expect teach 0
+usb_rec cheek_000.wav
+midi 90 3C 7F
+wait 1500
+midi 80 3C 00
+usb_recstop
+spin K4 10
+expect cheek 20
+usb_rec cheek_020.wav
+midi 90 3C 7F
+wait 1500
+midi 80 3C 00
+usb_recstop
+spin K4 15
+expect cheek 50
+usb_rec cheek_050.wav
+midi 90 3C 7F
+wait 1500
+midi 80 3C 00
+usb_recstop
+spin K4 15
+expect cheek 80
+usb_rec cheek_080.wav
+midi 90 3C 7F
+wait 1500
+midi 80 3C 00
+wait 400
+usb_recstop
+spin K4 10
+expect cheek 100
+usb_rec cheek_100.wav
+midi 90 3C 7F
+wait 30
+# a squawk of its own over the note (every note at full cheek)
+expect squawk 1
+wait 1470
+midi 80 3C 00
+wait 400
+midi 90 3C 7F
+wait 1500
+midi 80 3C 00
+wait 400
+midi 90 3C 7F
+wait 1500
+midi 80 3C 00
+wait 400
+usb_recstop
+# the mod wheel (CC 1) is the cheek too
+midi B0 01 00
+wait 20
+expect cheek 0
+midi B0 01 7F
+wait 20
+expect cheek 100

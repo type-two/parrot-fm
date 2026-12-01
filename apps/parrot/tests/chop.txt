@@ -1,0 +1,116 @@
+# Seeds: a phrase pecked apart across the white keys, by ear (where its sounds begin) and counted out evenly.
+# tests/wav/clicks.wav has six pings at 0, 0.25, 0.5, 0.875, 1.25 and 1.5 s, at 500, 800, 1100, 1400, 1700 and 2000 Hz.
+wait 600
+tap REC
+usb_play ../../tests/wav/clicks.wav
+wait 3700
+expect teach 0
+expect len_ms >1795
+expect len_ms <1815
+# by ear: six seeds, each where a ping begins (2.9 ms later than in the file: what it kept from before the sound)
+expect seeds 6
+expect seed_ms0 <6
+expect seed_ms1 >250
+expect seed_ms1 <256
+expect seed_ms2 >500
+expect seed_ms2 <506
+expect seed_ms3 >875
+expect seed_ms3 <881
+expect seed_ms4 >1250
+expect seed_ms4 <1256
+expect seed_ms5 >1500
+expect seed_ms5 <1506
+# KEYS: PECK. Each white key from the left says one seed, at the pitch it was heard
+tap SEL
+expect flags 8
+usb_rec seeds_ear.wav
+midi 90 35 7F
+wait 250
+midi 80 35 00
+wait 50
+midi 90 37 7F
+wait 250
+midi 80 37 00
+wait 50
+midi 90 39 7F
+wait 250
+midi 80 39 00
+wait 50
+midi 90 3B 7F
+wait 250
+midi 80 3B 00
+wait 50
+midi 90 3C 7F
+wait 250
+midi 80 3C 00
+wait 50
+midi 90 3E 7F
+wait 250
+midi 80 3E 00
+wait 50
+usb_recstop
+# the FM-1's own white keys do the same (the second from the left: 800 Hz), and the seventh wraps to the first
+usb_rec seeds_keys.wav
+key w1 down 127
+wait 250
+key w1 up
+wait 50
+key w6 down 127
+wait 250
+key w6 up
+wait 50
+usb_recstop
+# a black key says the seed of the white key under its left side, an octave up (F#3: the first seed, 1000 Hz)
+usb_rec seeds_black.wav
+midi 90 36 7F
+wait 200
+midi 80 36 00
+wait 50
+usb_recstop
+# SEEDS counted out: 4, 8, 16 equal parts of head .. tail, then by ear again
+tap ENV
+expect seeds 4
+expect seed_ms0 0
+expect seed_ms1 >448
+expect seed_ms1 <454
+expect seed_ms3 >1346
+expect seed_ms3 <1360
+usb_rec seeds_4.wav
+midi 90 35 7F
+wait 300
+midi 80 35 00
+wait 50
+midi 90 37 7F
+wait 300
+midi 80 37 00
+wait 50
+midi 90 3B 7F
+wait 300
+midi 80 3B 00
+wait 50
+usb_recstop
+tap ENV
+expect seeds 8
+tap ENV
+expect seeds 16
+expect seed_ms1 >110
+expect seed_ms1 <115
+tap ENV
+expect seeds 6
+# the head moved past the first ping: five seeds are left between head and tail
+spin K1 20
+expect seeds 5
+expect seed_ms0 >250
+expect seed_ms0 <256
+spin K1 -20
+expect seeds 6
+# BREATH: WHOLE. A tap says the seed to its end
+tap ARP
+expect flags 12
+usb_rec seeds_whole.wav
+midi 90 37 7F
+wait 20
+midi 80 37 00
+wait 400
+usb_recstop
+expect voices 0

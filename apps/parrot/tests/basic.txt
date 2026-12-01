@@ -1,0 +1,101 @@
+# PARROT in the host simulator: the panel, the built-in voice, the screen reader. ./build.sh parrot host runs every
+# file here but screens.txt (the signals in tests/wav come from tools/make_wavs.py; tools/check_audio.py measures
+# what these recorded).
+wait 600
+shot boot.png
+expect perch 1
+expect perches 0
+expect age 1
+expect ear 0
+expect cheek 0
+expect bpm 120
+expect usb 0
+# an empty perch has the parrot's own voice: a squawk on the note, out over MIDI too
+key 7 down
+wait 50
+expect squawk 1
+expect midi_out 1
+usb_rec squawk.wav
+wait 300
+key 7 up
+wait 400
+usb_recstop
+expect squawk 0
+midi 90 45 64
+wait 30
+expect squawk 1
+midi 80 45 00
+wait 400
+expect squawk 0
+# the knobs
+spin SELECT 2
+expect perch 3
+spin SELECT 9
+expect perch 4
+spin SELECT -9
+expect perch 1
+spin ALGO 15
+expect bpm 135
+spin ALGO -300
+expect bpm 40
+spin ALGO 80
+spin PRESET 9
+expect age 4
+# an ancient parrot has room for 50 seconds, a chick for 3
+expect room_ms >50000
+spin PRESET -9
+expect age 0
+expect room_ms >3100
+expect room_ms <3200
+spin PRESET 1
+spin K4 20
+expect cheek 40
+spin K4 99
+expect cheek 100
+spin K4 -99
+expect cheek 0
+expect dirty 1
+# the buttons
+tap FX
+expect ear 1
+tap FX
+expect ear 0
+tap GLO
+expect cover 1
+shot cover.png
+# covered, it makes no sound
+peakreset
+key 7 down
+wait 200
+key 7 up
+wait 300
+expect peak_db_max -80
+tap GLO
+expect cover 0
+tap OCT+
+expect octave 1
+tap OCT-
+expect octave 0
+# a perch with nothing on it has no head, tail or seeds to set
+spin K1 5
+tap LFO
+tap EDIT
+expect flags 0
+expect visitor 0
+# the screen reader
+listen
+wait 100
+said PARROT. PERCH 1 EMPTY. AGE YOUNG. EAR WINDOW. CHEEK 0
+tap GLO
+wait 30
+said CAGE COVER ON
+tap GLO
+tap SAVE
+wait 300
+expect cracker 0
+expect dirty 0
+expect store_writes 1
+reboot
+wait 600
+expect bpm 120
+expect perches 0
